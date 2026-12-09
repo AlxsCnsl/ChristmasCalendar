@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sapin: #0b5a32;
+  --color-sapin-clair: #17804a;
+  --color-sapin-fonce: #063a20;
+  --color-houx: #c8102e;
+  --color-houx-fonce: #8e0b20;
+  --color-or: #f5c842;
+  --color-or-fonce: #b8860b;
+  --color-neige: #fff8ec;
+  --color-encre: #2e1a12;
+
+  --font-noel: var(--font-mountains), cursive;
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+/* Icônes (react-icons) : dans le fil du texte, à sa taille et sa couleur,
+   au lieu du `display: block` que Tailwind donne aux svg. */
+@layer base {
+  svg {
+    display: inline-block;
+    vertical-align: -0.125em;
+  }
+}
+
+body {
+  color: var(--color-neige);
+  background-color: var(--color-sapin);
+  background-image:
+    radial-gradient(circle at 25% 25%, rgb(255 255 255 / 0.09) 2px, transparent 2.5px),
+    radial-gradient(circle at 75% 70%, rgb(245 200 66 / 0.12) 1.5px, transparent 2px),
+    linear-gradient(180deg, var(--color-sapin-fonce), var(--color-sapin) 40%, var(--color-sapin-fonce));
+  background-size: 56px 56px, 56px 56px, 100% 100%;
+}
+
+/* ---------- Décor : sucre d'orge, texte doré ---------- */
+
+.sucre-orge {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-houx) 0 14px,
+    var(--color-neige) 14px 28px
+  );
+}
+
+.texte-dore {
+  color: var(--color-or);
+  text-shadow:
+    0 2px 0 var(--color-houx-fonce),
+    0 4px 0 var(--color-sapin-fonce),
+    0 0 24px rgb(245 200 66 / 0.6);
+}
+
+/* ---------- Neige ---------- */
+
+.flocon {
+  position: fixed;
+  top: -2rem;
+  left: var(--x);
+  font-size: var(--taille);
+  color: white;
+  opacity: 0.85;
+  pointer-events: none;
+  animation:
+    tomber var(--duree) linear var(--delai) infinite,
+    balancer 3s ease-in-out var(--delai) infinite alternate;
+}
+
+@keyframes tomber {
+  to {
+    top: 105vh;
+  }
+}
+
+@keyframes balancer {
+  from {
+    translate: -12px 0;
+  }
+  to {
+    translate: 12px 0;
+  }
+}
+
+/* ---------- Guirlande ---------- */
+
+.ampoule {
+  width: 14px;
+  height: 20px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 45% 45%;
+  background: var(--couleur);
+  box-shadow: 0 0 12px 3px var(--couleur);
+  animation: clignoter 1.6s ease-in-out infinite alternate;
+  animation-delay: var(--delai);
+}
+
+.ampoule::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 5px;
+  margin: -4px auto 0;
+  border-radius: 2px;
+  background: #3b3b3b;
+}
+
+@keyframes clignoter {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.25;
+    box-shadow: none;
+  }
+}
+
+/* ---------- La lettre ---------- */
+
+.lettre {
+  background-color: var(--color-neige);
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 1.6rem,
+      rgb(200 16 46 / 0.3) 1.6rem,
+      rgb(200 16 46 / 0.3) calc(1.6rem + 2px),
+      transparent calc(1.6rem + 2px)
+    ),
+    repeating-linear-gradient(180deg, transparent 0 1.95rem, rgb(23 128 74 / 0.14) 1.95rem 2rem);
+  box-shadow:
+    0 0 0 6px rgb(255 255 255 / 0.08),
+    0 24px 48px rgb(0 0 0 / 0.4);
+  rotate: -0.4deg;
+}
+
+.tampon {
+  border: 3px dashed var(--color-houx);
+  border-radius: 50%;
+  color: var(--color-houx);
+  rotate: 14deg;
+  opacity: 0.75;
+}
+
+.polaroid {
+  rotate: var(--penche, -2deg);
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.3);
+}
+
+/* ---------- Boules de Noël (numéros des vœux) ---------- */
+
+.boule {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-top: 0.5rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.75), transparent 32%),
+    var(--teinte);
+  box-shadow: 0 4px 8px rgb(0 0 0 / 0.3);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+}
+
+.boule::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  translate: -50% 0;
+  width: 14px;
+  height: 9px;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(90deg, var(--color-or-fonce), var(--color-or), var(--color-or-fonce));
+}
+
+.boule-active {
+  animation: briller 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes briller {
+  to {
+    box-shadow:
+      0 4px 8px rgb(0 0 0 / 0.3),
+      0 0 22px 6px rgb(245 200 66 / 0.8);
+  }
+}
+
+/* ---------- Papier cadeau (cadeau sans photo) ---------- */
+
+.papier-cadeau {
+  container-type: size;
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.35) 2px, transparent 2.5px) 0 0 / 18px 18px,
+    repeating-linear-gradient(45deg, var(--color-houx) 0 16px, var(--color-houx-fonce) 16px 32px);
+}
+
+/* ---------- Enveloppes ---------- */
+
+/* Bordure « par avion », version Noël. */
+.par-avion {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-houx) 0 14px,
+    var(--color-neige) 14px 20px,
+    var(--color-sapin-clair) 20px 34px,
+    var(--color-neige) 34px 40px
+  );
+}
+
+/* Le rabat triangulaire (le cachet est posé sur sa pointe). */
+.enveloppe {
+  --rabat: 4.5rem;
+}
+
+.enveloppe::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--rabat);
+  background: linear-gradient(180deg, #f3e6cc, #ead8b4);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.1));
+}
+
+/* Les plis du bas. */
+.enveloppe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top right, transparent 49.6%, rgb(0 0 0 / 0.06) 50%, transparent 50.4%),
+    linear-gradient(to top left, transparent 49.6%, rgb(0 0 0 / 0.06) 50%, transparent 50.4%);
+  pointer-events: none;
+}
+
+.cachet {
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e8485e, var(--color-houx) 45%, var(--color-houx-fonce));
+  box-shadow:
+    0 0 0 4px rgb(142 11 32 / 0.85),
+    0 0 0 7px rgb(200 16 46 / 0.35),
+    0 6px 12px rgb(0 0 0 / 0.35);
+}
+
+.timbre {
+  background: var(--color-sapin-clair);
+  outline: 3px dashed var(--color-neige);
+  outline-offset: -5px;
+  rotate: 6deg;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flocon,
+  .ampoule,
+  .boule-active {
+    animation: none;
+  }
+  .flocon {
+    display: none;
+  }
+}
