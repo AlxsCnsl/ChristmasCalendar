@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Mountains_of_Christmas, Nunito } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Garland } from "@/components/decor/Garland";
@@ -24,6 +24,11 @@ export const metadata: Metadata = {
     template: "%s · Mes lettres au Père Noël",
   },
   description: "Mes listes au Père Noël, par thème : choisis ce que tu offres, avec les liens pour l'acheter.",
+};
+
+// Barre du navigateur mobile aux couleurs du site (sapin foncé, comme le haut de page).
+export const viewport: Viewport = {
+  themeColor: "#063a20",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

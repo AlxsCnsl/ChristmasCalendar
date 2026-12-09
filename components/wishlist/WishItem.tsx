@@ -42,23 +42,29 @@ export function WishItem({ index, wish, number, status, choices, onChoose, onCan
   }[status];
 
   return (
+    // Mobile : la boule et le titre sur une ligne, les cadeaux en pleine largeur dessous.
+    // Dès `sm:` : la boule a sa colonne, titre et cadeaux s'alignent à droite.
     <li
       aria-label={`Vœu n°${number} : ${wish.title}`}
-      className={`flex gap-3 border-b-2 border-dashed border-sapin/20 py-6 last:border-b-0 sm:gap-5 ${
+      className={`grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 border-b-2 border-dashed border-sapin/20 py-6 last:border-b-0 sm:items-start sm:gap-x-5 ${
         status === "offPath" ? "opacity-50" : ""
       }`}
     >
-      <Bauble number={number} status={status} />
+      <span className="sm:row-span-2">
+        <Bauble number={number} status={status} />
+      </span>
 
-      <div className="min-w-0 flex-1">
-        <h3 className="font-noel text-3xl leading-tight font-bold text-sapin sm:text-4xl">
+      <div>
+        <h3 className="font-noel text-3xl leading-tight font-bold text-balance text-sapin sm:text-4xl">
           <span className="sr-only">n°{number} </span>
           {wish.title}
         </h3>
         <p className={`font-semibold ${status === "open" ? "text-houx" : "text-encre/70"}`}>
           {subtitle}
         </p>
+      </div>
 
+      <div className="col-span-2 sm:col-span-1 sm:col-start-2">
         {isOpen ? (
           <div className="mt-4 flex flex-col gap-3">
             {reachable.map((gift, i) => (

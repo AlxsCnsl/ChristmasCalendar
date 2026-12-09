@@ -44,7 +44,7 @@ export function Basket({ envelopes }: { envelopes: Envelope[] }) {
   }
 
   return (
-    <section id="hotte" aria-labelledby="hotte-titre" className="sucre-orge scroll-mt-4 rounded-3xl p-2.5">
+    <section id="hotte" aria-labelledby="hotte-titre" className="sucre-orge scroll-mt-20 rounded-3xl p-2.5">
       <div className="rounded-2xl bg-neige p-5 text-encre sm:p-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 id="hotte-titre" className="font-noel text-4xl font-bold text-houx sm:text-5xl">
@@ -77,26 +77,31 @@ export function Basket({ envelopes }: { envelopes: Envelope[] }) {
               </h3>
               <ol className="divide-y-2 divide-dashed divide-sapin/20">
                 {picks.map(({ wish, number, gift }) => (
-                  <li key={wish.id} className="flex flex-wrap items-center gap-4 py-3">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-houx font-noel text-lg font-bold text-neige">
-                      {number}
-                    </span>
-                    <div className="relative size-14 shrink-0 overflow-hidden rounded-lg ring-2 ring-or">
-                      <GiftVisual gift={gift} sizes="56px" decorative />
+                  <li key={wish.id} className="flex items-start gap-3 py-4 sm:gap-4">
+                    {/* La photo, avec le numéro du vœu en pastille. */}
+                    <div className="relative mt-1 shrink-0">
+                      <div className="relative size-16 overflow-hidden rounded-lg ring-2 ring-or">
+                        <GiftVisual gift={gift} sizes="64px" decorative />
+                      </div>
+                      <span className="absolute -top-2 -left-2 grid size-7 place-items-center rounded-full bg-houx font-noel text-base font-bold text-neige shadow">
+                        {number}
+                      </span>
                     </div>
-                    <div className="min-w-36 flex-1">
-                      <p className="font-bold">{gift.name}</p>
+                    <div className="min-w-0 flex-1">
+                      <p className="leading-snug font-bold">{gift.name}</p>
                       <p className="text-sm text-encre/60">
                         {wish.title} · {formatPrice(gift.price)}
                       </p>
+                      <div className="mt-2">
+                        <ShopLinks links={gift.links} compact />
+                      </div>
                     </div>
-                    <ShopLinks links={gift.links} compact />
                     <button
                       type="button"
                       onClick={() => remove(envelope.slug, wish.id)}
                       aria-label={`Retirer ${gift.name} de la hotte`}
                       title="Retirer (et ce qui en dépend)"
-                      className="grid size-8 place-items-center rounded-full text-houx hover:bg-houx/10"
+                      className="-mr-2 grid size-11 shrink-0 place-items-center rounded-full text-xl text-houx hover:bg-houx/10 active:bg-houx/10"
                     >
                       <TbX aria-hidden />
                     </button>
@@ -111,7 +116,7 @@ export function Basket({ envelopes }: { envelopes: Envelope[] }) {
           <button
             type="button"
             onClick={reset}
-            className="mt-5 text-sm text-houx underline underline-offset-2 hover:text-houx-fonce"
+            className="mt-3 -ml-3 inline-flex min-h-11 items-center rounded-full px-3 text-sm text-houx underline underline-offset-2 hover:bg-houx/10 hover:text-houx-fonce"
           >
             Vider toute la hotte
           </button>

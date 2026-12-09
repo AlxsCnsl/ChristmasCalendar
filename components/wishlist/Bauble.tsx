@@ -14,7 +14,7 @@ export function Bauble({ number, status }: { number: number; status: WishStatus 
   return (
     <span
       aria-hidden
-      className={`boule shrink-0 font-noel text-2xl font-bold text-neige ${
+      className={`boule shrink-0 font-noel text-xl font-bold text-neige sm:text-2xl ${
         status === "open" ? "boule-active" : ""
       }`}
       style={{ "--teinte": TINTS[status] } as CSSProperties}

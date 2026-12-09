@@ -10,7 +10,7 @@ export function Footer() {
         Joyeux Noël&nbsp;! <TbDeer aria-hidden />
       </p>
       <details className="mx-auto mt-4 max-w-2xl text-left">
-        <summary className="cursor-pointer text-center">Crédits photos (Wikimedia Commons)</summary>
+        <summary className="cursor-pointer py-2 text-center">Crédits photos (Wikimedia Commons)</summary>
         <ul className="mt-3 space-y-1">
           {credits.map((c) => (
             <li key={c.source}>

@@ -29,7 +29,7 @@ export default async function EnvelopePage(props: PageProps<"/enveloppes/[slug]"
 
   return (
     <>
-      <TopNav />
+      <TopNav envelopes={ENVELOPES} />
       <Header
         kicker={
           <>
@@ -39,7 +39,7 @@ export default async function EnvelopePage(props: PageProps<"/enveloppes/[slug]"
         }
         title={envelope.title}
       >
-        <p className="mx-auto mt-4 max-w-xl text-lg">
+        <p className="mx-auto mt-4 max-w-xl text-lg text-pretty">
           {envelope.description} Choisis ce que tu offres, les liens t&apos;emmènent en boutique.
           Certains vœux en débloquent d&apos;autres, et parfois c&apos;est l&apos;un <em>ou</em>{" "}
           l&apos;autre&nbsp;!
@@ -47,7 +47,7 @@ export default async function EnvelopePage(props: PageProps<"/enveloppes/[slug]"
         <Legend />
       </Header>
 
-      <div className="mx-auto flex max-w-3xl flex-col gap-12 px-4 pb-16">
+      <div className="mx-auto flex max-w-3xl flex-col gap-12 px-3 pb-16 sm:px-4">
         <WishList envelope={envelope} />
         <Basket envelopes={ENVELOPES} />
       </div>

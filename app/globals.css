@@ -19,6 +19,13 @@
   color-scheme: light;
 }
 
+/* « Ma hotte » (lien d'ancre) : on glisse jusqu'à elle au lieu de sauter. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* Icônes (react-icons) : dans le fil du texte, à sa taille et sa couleur,
    au lieu du `display: block` que Tailwind donne aux svg. */
 @layer base {
@@ -120,21 +127,30 @@ body {
 
 /* ---------- La lettre ---------- */
 
+/* La ligne rouge de marge reste à gauche du texte : près du bord sur mobile,
+   plus loin quand la lettre a de la place (même seuil que `sm:` de Tailwind). */
 .lettre {
+  --marge: 0.6rem;
   background-color: var(--color-neige);
   background-image:
     linear-gradient(
       90deg,
-      transparent 1.6rem,
-      rgb(200 16 46 / 0.3) 1.6rem,
-      rgb(200 16 46 / 0.3) calc(1.6rem + 2px),
-      transparent calc(1.6rem + 2px)
+      transparent var(--marge),
+      rgb(200 16 46 / 0.3) var(--marge),
+      rgb(200 16 46 / 0.3) calc(var(--marge) + 2px),
+      transparent calc(var(--marge) + 2px)
     ),
     repeating-linear-gradient(180deg, transparent 0 1.95rem, rgb(23 128 74 / 0.14) 1.95rem 2rem);
   box-shadow:
     0 0 0 6px rgb(255 255 255 / 0.08),
     0 24px 48px rgb(0 0 0 / 0.4);
   rotate: -0.4deg;
+}
+
+@media (width >= 40rem) {
+  .lettre {
+    --marge: 1.6rem;
+  }
 }
 
 .tampon {
@@ -156,15 +172,23 @@ body {
   position: relative;
   display: grid;
   place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
-  margin-top: 0.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 50%;
   background:
     radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.75), transparent 32%),
     var(--teinte);
   box-shadow: 0 4px 8px rgb(0 0 0 / 0.3);
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+}
+
+/* Sur mobile, la boule est sur la ligne du titre ; plus large, elle a sa colonne. */
+@media (width >= 40rem) {
+  .boule {
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-top: 0.5rem;
+  }
 }
 
 .boule::before {

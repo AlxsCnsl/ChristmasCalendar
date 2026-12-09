@@ -13,7 +13,7 @@ export function Snow({ count = 36 }: { count?: number }) {
       {Array.from({ length: count }, (_, i) => (
         <span
           key={i}
-          className="flocon"
+          className={`flocon ${i % 2 ? "max-sm:hidden" : ""}`}
           style={
             {
               "--x": `${Math.round(rand(i) * 100)}vw`,

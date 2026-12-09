@@ -21,7 +21,7 @@ export default function Home() {
         }
         title="Mes lettres au Père Noël"
       >
-        <p className="mx-auto mt-4 max-w-xl text-lg">
+        <p className="mx-auto mt-4 max-w-xl text-lg text-pretty">
           Une enveloppe par thème. Ouvre celle qui t&apos;inspire, choisis ce que tu offres&nbsp;:
           tout atterrit dans la même hotte.
         </p>

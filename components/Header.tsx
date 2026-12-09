@@ -13,7 +13,7 @@ export function Header({ kicker, title, children }: HeaderProps) {
       <p aria-hidden className="flex items-center justify-center gap-3 text-4xl text-or">
         {kicker}
       </p>
-      <h1 className="texte-dore mt-2 font-noel text-5xl leading-tight font-bold sm:text-7xl">
+      <h1 className="texte-dore mt-2 font-noel text-5xl leading-tight font-bold text-balance sm:text-7xl">
         {title}
       </h1>
       {children}

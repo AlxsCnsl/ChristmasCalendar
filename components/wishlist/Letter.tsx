@@ -6,10 +6,10 @@ const DEFAULT_INTRO = "Cette année, j'ai été (presque) très sage. Voici ma l
 /** La feuille de papier à lettre, avec son tampon du Pôle Nord. */
 export function Letter({ intro = DEFAULT_INTRO, children }: { intro?: string; children: ReactNode }) {
   return (
-    <article className="lettre relative rounded-sm px-4 py-8 text-encre sm:px-12 sm:py-12">
+    <article className="lettre relative rounded-sm py-8 pr-4 pl-5 text-encre sm:px-12 sm:py-12">
       <span
         aria-hidden
-        className="tampon absolute top-4 right-4 grid size-20 place-items-center text-center text-[0.65rem] leading-tight font-black tracking-wider uppercase sm:size-24"
+        className="tampon absolute top-3 right-3 grid size-16 place-items-center text-center text-[0.55rem] leading-tight font-black tracking-wider uppercase sm:top-4 sm:right-4 sm:size-24 sm:text-[0.65rem]"
       >
         Pôle
         <br />
@@ -20,10 +20,8 @@ export function Letter({ intro = DEFAULT_INTRO, children }: { intro?: string; ch
         </span>
       </span>
 
-      <p className="font-noel text-4xl font-bold text-houx sm:text-5xl">Cher Père Noël,</p>
-      <p className="mt-3 max-w-md pr-20 text-lg sm:pr-0">
-        {intro}
-      </p>
+      <p className="pr-16 font-noel text-4xl font-bold text-houx sm:pr-0 sm:text-5xl">Cher Père Noël,</p>
+      <p className="mt-3 max-w-md text-lg text-pretty">{intro}</p>
 
       <div className="mt-4">{children}</div>
 

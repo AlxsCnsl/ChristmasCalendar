@@ -35,7 +35,9 @@ export function GiftCard({ gift, chosen, condition, leadsTo, tilt, onChoose, onC
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <h4 className="font-noel text-3xl leading-tight font-bold text-houx">{gift.name}</h4>
+        <h4 className="font-noel text-2xl leading-tight font-bold text-balance text-houx sm:text-3xl">
+          {gift.name}
+        </h4>
         <p className="mt-1 text-encre/80">{gift.pitch}</p>
         {condition && (
           <p className="mt-2 text-sm font-semibold text-sapin">
@@ -59,7 +61,7 @@ export function GiftCard({ gift, chosen, condition, leadsTo, tilt, onChoose, onC
               <button
                 type="button"
                 onClick={onCancel}
-                className="rounded-full px-3 py-1 text-sm text-houx underline underline-offset-2 hover:bg-houx/10"
+                className="-mr-2 inline-flex min-h-11 items-center rounded-full px-3 text-sm text-houx underline underline-offset-2 hover:bg-houx/10"
               >
                 Changer d&apos;avis
               </button>
@@ -68,7 +70,7 @@ export function GiftCard({ gift, chosen, condition, leadsTo, tilt, onChoose, onC
             <button
               type="button"
               onClick={onChoose}
-              className="w-full rounded-full bg-houx px-4 py-3 text-lg font-bold text-neige shadow-[0_4px_0_var(--color-houx-fonce)] transition hover:brightness-110 active:translate-y-1 active:shadow-none sm:w-auto"
+              className="min-h-12 w-full rounded-full bg-houx px-5 py-3 text-lg font-bold text-neige shadow-[0_4px_0_var(--color-houx-fonce)] transition hover:brightness-110 active:translate-y-1 active:shadow-none sm:w-auto"
             >
               <TbGift aria-hidden /> Je choisis ce cadeau
             </button>
