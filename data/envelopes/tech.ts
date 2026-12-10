@@ -9,25 +9,6 @@ export const tech: Envelope = {
   wishes: [
     {
       id: "voeu-1",
-      title: "Voler en immersion",
-      gifts: [
-        {
-          id: "lunettes-fpv",
-          name: "Lunettes FPV Fatshark Attitude V6",
-          pitch: "Pour piloter comme si j'étais assis dans le drone.",
-          price: 400,
-          photo: PHOTOS.lunettesdrones,
-          links: [
-            {
-              shop: "Aerial Shop",
-              url: "https://www.aerial-shop.com/fr/accueil/2247-lunettes-fpv-fatshark-attitude-v6.html",
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: "voeu-2",
       title: "Un nouveau téléphone",
       gifts: [
         {
