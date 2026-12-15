@@ -1,6 +1,7 @@
 import { buildIndex } from "@/lib/requirements";
 import type { Envelope } from "@/lib/types";
 import { bivouac } from "./bivouac";
+import { drones } from "./drones";
 import { tech } from "./tech";
 
 /**
@@ -15,7 +16,7 @@ import { tech } from "./tech";
  * Une condition ne peut viser qu'un vœu précédent de la même enveloppe.
  * Syntaxe des conditions : voir `Requirement` dans lib/types.ts.
  */
-export const ENVELOPES: Envelope[] = [bivouac, tech];
+export const ENVELOPES: Envelope[] = [bivouac, tech, drones];
 
 export const getEnvelope = (slug: string) => ENVELOPES.find((e) => e.slug === slug);
 

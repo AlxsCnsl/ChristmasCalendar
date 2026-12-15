@@ -19,6 +19,10 @@ export const PHOTOS = {
     src: "/cadeaux/fairphone.png",
   },
 
+  batteriesLava320: {
+    src: "/cadeaux/lava320mAh.png",
+  },
+
   lunettesdrones: {
     src: "/cadeaux/lunettes-drones.png",
   },
